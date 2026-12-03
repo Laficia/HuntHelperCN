@@ -47,7 +47,8 @@ internal static class Program
             ("browsing B keeps recording and scans in visited A", Sync(RecordingWhileBrowsing)),
             ("delete/dead/reorder changes stay in their world", Sync(WorldScopedMutations)),
             ("import replacement respects explicit world boundaries", Sync(ScopedImportReplacement)),
-            ("legacy import captures destination before tab changes", Sync(CapturedLegacyImport)),
+            ("untagged imports require a destination and v1 IPC can provide it explicitly", Sync(CapturedLegacyImport)),
+            ("mixed imports assign only untagged rows and preserve explicit unknowns", Sync(MixedLegacyImport)),
             ("legacy single-world code can target a new server without creating an empty tab", Sync(LegacyImportDestination)),
             ("single-world destination changes preserve every hunt field and source code", Sync(ExplicitImportDestination)),
             ("empty and multi-world codes cannot be flattened into one server", Sync(MultipleImportDestinations)),
@@ -56,7 +57,7 @@ internal static class Program
             ("newer 2D import clears stale world position", Sync(NewerTwoDimensionalImport)),
             ("all worlds and record order survive save/reload", Sync(PersistenceRoundTrip)),
             ("legacy local records stay in unknown world 0", Sync(LegacyLocalFile)),
-            ("legacy sharing inherits destination; explicit world 0 stays 0", Sync(SharingCompatibility)),
+            ("legacy sharing uses the chosen destination and explicit world 0 stays 0", Sync(SharingCompatibility)),
             ("corrupt persisted files cannot be overwritten", Sync(CorruptPersistence)),
             ("invalid sharing leaves the supplied fallback intact", Sync(InvalidSharing)),
             ("navigation requires same world/map/instance", Sync(NavigationLocations)),
@@ -189,13 +190,41 @@ internal static class Program
         f.Manager.SelectWorld(101);
         f.Manager.Import(new[] { Mob(8, world: null) });
         f.Manager.SelectWorld(102);
-        f.Manager.ImportTrainAll();
+        True(f.Manager.NeedsImportWorld);
+        True(!f.Manager.ImportTrainAll());
+        True(!f.Manager.ImportTrainNew(true));
+        True(!f.Manager.SetImportWorld(new(0, "未标注区服", "", 0)));
+        True(f.Manager.SetImportWorld(WorldA));
+        True(f.Manager.ImportTrainAll());
         Equal(101u, f.Rows(101).Single().WorldID);
         Equal(0, f.Rows(102).Count);
         f.Manager.Import(new[] { Mob(10, world: null) }, legacyWorldId: 101);
+        True(!f.Manager.NeedsImportWorld);
         f.Manager.ImportTrainAll();
         Equal(10u, f.Rows(101).Single().MobID);
         Equal(0, f.Rows(102).Count);
+    }
+
+    private static void MixedLegacyImport()
+    {
+        using var f = new TrainFixture();
+        object[] raw = [Mob(2, world: 101), LegacyRows()[0], Mob(3, world: 0), Mob(4, world: 102)];
+        var code = ExportImport.Export(raw);
+        f.Manager.Import(code);
+        True(f.Manager.NeedsImportWorld);
+        True(!f.Manager.ImportTrainAll());
+        True(f.Manager.SetImportWorld(WorldA));
+        True(f.Manager.SetImportWorld(WorldB));
+        Equal(102u, f.Manager.ImportWorldPreview!.WorldID);
+        True(f.Manager.ImportTrainNew(false));
+        True(f.Rows(101).Select(m => m.MobID).SequenceEqual(new uint[] { 2 }));
+        True(f.Rows(102).Select(m => m.MobID).Order().SequenceEqual(new uint[] { 4, 77 }));
+        Equal(3u, f.Rows(0).Single().MobID);
+        f.Manager.Import(code);
+        True(f.Manager.NeedsImportWorld);
+        f.Manager.ClearImportPreview();
+        True(!f.Manager.CanChooseImportWorld && !f.Manager.NeedsImportWorld);
+        True(!f.Manager.ImportTrainNew(true));
     }
 
     private static void LegacyImportDestination()
@@ -212,7 +241,7 @@ internal static class Program
         Equal(saved, File.ReadAllText(f.FilePath));
         True(!f.Manager.GetWorlds().Any(w => w.WorldID == 103));
         True(f.Manager.GetImportWorlds().Any(w => w.WorldID == 103));
-        f.Manager.ImportedTrain.Clear(); // Cancel the preview.
+        f.Manager.ClearImportPreview();
         Equal(saved, File.ReadAllText(f.FilePath));
         True(!f.Manager.GetWorlds().Any(w => w.WorldID == 103));
         f.Manager.Import(ExportImport.Export(LegacyRows()));
@@ -379,13 +408,18 @@ internal static class Program
         var oldCode = ExportImport.Export(LegacyRows());
         var oldRows = ExportImport.Import(oldCode, new List<HuntTrainMob>());
         True(!oldRows.Single().HasWorldMetadata);
-        f.Manager.SelectWorld(102); f.Manager.Import(oldCode); f.Manager.ImportTrainAll();
+        f.Manager.SelectWorld(102); f.Manager.Import(oldCode);
+        True(f.Manager.NeedsImportWorld);
+        True(f.Manager.SetImportWorld(WorldB));
+        True(f.Manager.ImportTrainAll());
         Equal(102u, f.Rows(102).Single().WorldID);
         var newCode = ExportImport.Export(new[] { Mob(88, world: 0) });
         var newRows = ExportImport.Import(newCode, new List<HuntTrainMob>());
         True(newRows.Single().HasWorldMetadata);
         Equal(0u, newRows.Single().WorldID);
-        f.Manager.SelectWorld(102); f.Manager.Import(newCode); f.Manager.ImportTrainAll();
+        f.Manager.SelectWorld(102); f.Manager.Import(newCode);
+        True(!f.Manager.NeedsImportWorld);
+        True(f.Manager.ImportTrainAll());
         Equal(88u, f.Rows(0).Single().MobID);
         Equal(77u, f.Rows(102).Single().MobID);
     }

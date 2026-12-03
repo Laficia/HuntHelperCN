@@ -1,6 +1,6 @@
 # 狩猎助手Hunt Helper
 
-> **使用说明：** [中文完整使用手册（适用1.0.0.40）](USER_GUIDE.zh-CN.md) · [安装与更新](USER_GUIDE.zh-CN.md#install) · [A/S录制与Sonar](USER_GUIDE.zh-CN.md#sonar) · [自动巡点](USER_GUIDE.zh-CN.md#finder) · [常见问题](USER_GUIDE.zh-CN.md#faq)
+> **使用说明：** [中文完整使用手册（适用1.0.0.41）](USER_GUIDE.zh-CN.md) · [安装与更新](USER_GUIDE.zh-CN.md#install) · [A/S录制与Sonar](USER_GUIDE.zh-CN.md#sonar) · [自动巡点](USER_GUIDE.zh-CN.md#finder) · [常见问题](USER_GUIDE.zh-CN.md#faq)
 
 本地定制分支：`codex/custom-optimizations`。基于上游 `img02/HuntHelper` 的 `0c07d87`。
 
@@ -10,6 +10,10 @@
 - 使用 `Dalamud.NET.Sdk/15.0.0`、`DalamudPackager/15.0.0` 和 `net10.0-windows`，平台为 x64。
 - 玩家信息、聊天事件、区域切换事件和 FATE 状态保留上游 API 15 接口。
 - 国服客户端默认加载 `simplified chinese.json`；保留上游中文计数规则与地图数据。
+
+## 原版分享码导入（1.0.0.41）
+
+导入无服务器编号的原版分享码时，须先选择点位所属服务器。带区服的多服码按原服务器导入。
 
 ## 7A 传送与移动（1.0.0.40）
 
@@ -294,7 +298,7 @@ DR巡航按官方固定提交29225845核对寻点、水晶筛选、路径截断�
 先在 `/hht` 点击开始记录；记录开启时即使关闭主地图也继续扫描。
 新扫描记录优先使用原始三维位置。旧分享码只有二维坐标时用 vnavmesh 地面查询，多层地图建议重新扫描以获得准确高度。
 
-旧本地记录保留在「未标注区服」标签，避免错误绑定到登录服。旧分享码不含区服时默认导入到开始导入时选中的标签，也可在预览中改选目标服；新单服码默认保留来源服并可改选，多服码保留各自区服。
+旧本地记录保留在「未标注区服」标签。导入缺少区服编号的原版分享码时，须在预览中选择点位所属服务器。带区服的单服码默认保留来源服并可改选，多服码保留各自区服。
 定制版使用独立标识 HuntHelperCN，记录保存到卫月 pluginConfigs/HuntHelperCN/HuntTrain.json。首次加载会复制可找到的原版记录并保留原件；请先禁用原版 Hunt Helper，避免 /hh、/hht 命令冲突。
 
 vnavmesh 为可选依赖；未安装、未启用或导航网格未就绪时，「移动」置灰并显示原因。仅编译和独立逻辑验证无法替代游戏内实测。

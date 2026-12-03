@@ -47,14 +47,18 @@ internal static class Program
             using var fixture = new Fixture();
             fixture.Manager.SelectWorld(102);
             fixture.Manager.Import(codeFromOriginal);
-            fixture.Manager.SelectWorld(101); // Switching tabs after opening the dialog must not move the import.
-            fixture.Manager.ImportTrainAll();
+            True(fixture.Manager.NeedsImportWorld);
+            True(!fixture.Manager.ImportTrainNew(true));
+            True(!fixture.Manager.ImportTrainAll());
+            True(fixture.Manager.SetImportWorld(new(102, "B服", "", 0)));
+            fixture.Manager.SelectWorld(101);
+            True(fixture.Manager.ImportTrainAll());
             fixture.Manager.SelectWorld(102);
             Equal(2, fixture.Manager.HuntTrain.Count);
             True(fixture.Manager.HuntTrain.All(m => m.WorldID == 102));
             for (var i = 0; i < original.Count; i++) Same(original[i], fixture.Manager.HuntTrain[i]);
             fixture.Manager.SelectWorld(101); Equal(0, fixture.Manager.HuntTrain.Count);
-            Pass("Original codes import to the server selected when import begins; changing tabs does not rebind them");
+            Pass("An original code requires an explicit server, keeps every coordinate and ignores later tab changes");
 
             var forkAgain = CurrentCodec.Import(currentCode, new List<HuntTrainMob>());
             True(forkAgain.All(m => m.WorldID == 1177 && m.HasWorldMetadata));

@@ -84,6 +84,8 @@ public class TrainManager : IDisposable
     private readonly string _huntTrainFilePath;
     private readonly Dictionary<uint, TrainList<HuntTrainMob>> _trainsByWorld = new();
     private readonly Dictionary<uint, HuntTrainWorld> _worlds = new();
+    private readonly List<HuntTrainMob> _importedTrain = new();
+    private readonly List<int> _untaggedImportRows = new();
     private readonly object _saveLock = new();
     private uint _selectedWorldId;
     private bool _selectionChosen;
@@ -94,7 +96,7 @@ public class TrainManager : IDisposable
     public string? ActionError { get; private set; }
 
     public TrainList<HuntTrainMob> HuntTrain => GetOrCreateTrain(SelectedWorldId);
-    public readonly List<HuntTrainMob> ImportedTrain = new();
+    public IReadOnlyList<HuntTrainMob> ImportedTrain => _importedTrain;
     public Func<HuntTrainMob, bool>? ImportOrderEligible { get; set; }
     public Func<HuntTrainMob, IReadOnlyList<System.Numerics.Vector2>>? ImportEntryPoints { get; set; }
     public bool RecordTrain = false;
@@ -182,18 +184,28 @@ public class TrainManager : IDisposable
         return _worlds.Keys.Select(WorldWithCount).ToList();
     }
 
-    public bool CanChooseImportWorld => ImportedTrain.Count > 0 &&
-        ImportedTrain.All(m => m.WorldID == ImportedTrain[0].WorldID);
+    public bool HasUntaggedImportRows => _untaggedImportRows.Count > 0;
+    public HuntTrainMob? ImportWorldPreview => _importedTrain.Count == 0 ? null :
+        _importedTrain[HasUntaggedImportRows ? _untaggedImportRows[0] : 0];
+    public bool NeedsImportWorld => HasUntaggedImportRows && ImportWorldPreview?.WorldID == 0;
+    public bool CanChooseImportWorld => _importedTrain.Count > 0 &&
+        (HasUntaggedImportRows || _importedTrain.All(m => m.WorldID == _importedTrain[0].WorldID));
 
     public bool SetImportWorld(HuntTrainWorld world)
     {
-        if (!CanChooseImportWorld) return false;
-        // Change only the preview. Existing trains and the clipboard stay intact until confirmation.
-        var replacement = ImportedTrain.Select(m => m.WithWorld(world)).ToList();
+        if (!CanChooseImportWorld || (HasUntaggedImportRows && world.WorldID == 0)) return false;
+        // A mixed code may have both untagged rows and rows with an explicit source world.
+        IEnumerable<int> indices = HasUntaggedImportRows ? _untaggedImportRows : Enumerable.Range(0, _importedTrain.Count);
+        foreach (var i in indices)
+            _importedTrain[i] = _importedTrain[i].WithWorld(world);
         RememberWorld(world);
-        ImportedTrain.Clear();
-        ImportedTrain.AddRange(replacement);
         return true;
+    }
+
+    public void ClearImportPreview()
+    {
+        _importedTrain.Clear();
+        _untaggedImportRows.Clear();
     }
 
     private void RememberWorld(HuntTrainWorld world)
@@ -379,34 +391,39 @@ public class TrainManager : IDisposable
     public string ExportAllTrains(IEnumerable<uint>? worldOrder = null) =>
         ExportImport.Export(GetAllTrainRecords(worldOrder));
 
-    // Missing WorldID (old codes / v1 IPC) inherits a captured destination.
-    // Explicit world 0 and multi-world codes retain their original world boundaries.
+    // Clipboard codes without WorldID require a choice. IPC v1 can supply its own destination.
     public void Import(IList<HuntTrainMob> trainMobs, uint? legacyWorldId = null)
     {
         var snapshot = trainMobs.ToList();
-        var destinationId = legacyWorldId ?? SelectedWorldId;
-        GetOrCreateTrain(destinationId);
-        var destination = WorldWithCount(destinationId);
-        ImportedTrain.Clear();
+        var destination = new HuntTrainWorld(0, string.Empty, string.Empty, 0);
+        if (legacyWorldId is > 0)
+        {
+            GetOrCreateTrain(legacyWorldId.Value);
+            destination = WorldWithCount(legacyWorldId.Value);
+        }
+        ClearImportPreview();
         foreach (var mob in snapshot)
         {
             if (mob == null || !_acceptRecord(mob)) continue;
             var world = mob.HasWorldMetadata
                 ? new HuntTrainWorld(mob.WorldID, mob.WorldName, mob.DataCenterName, 0)
                 : destination;
-            RememberWorld(world);
+            if (!mob.HasWorldMetadata && destination.WorldID == 0)
+                _untaggedImportRows.Add(_importedTrain.Count);
+            else
+                RememberWorld(world);
             var imported = mob.WithWorld(world);
             imported.Source = HuntRecordSource.Import;
             imported.ImportedAtUtc = DateTime.UtcNow;
             imported.RecordedAtUtc ??= imported.ImportedAtUtc;
-            ImportedTrain.Add(imported);
+            _importedTrain.Add(imported);
         }
-        if (MapHelpers.DataManager != null) MapHelpers.LocaliseMobNames(ImportedTrain);
+        if (MapHelpers.DataManager != null) MapHelpers.LocaliseMobNames(_importedTrain);
     }
 
     public bool ImportTrainAll()
     {
-        if (ImportedTrain.Count == 0) return false;
+        if (ImportedTrain.Count == 0 || NeedsImportWorld) return false;
         return Change("覆盖导入", ImportedTrain.Select(m => m.WorldID), () =>
         {
             foreach (var group in ImportedTrain.GroupBy(m => m.WorldID))
@@ -416,7 +433,7 @@ public class TrainManager : IDisposable
 
     public bool ImportTrainNew(bool updateOldTime)
     {
-        if (ImportedTrain.Count == 0) return false;
+        if (ImportedTrain.Count == 0 || NeedsImportWorld) return false;
         return Change("合并导入", ImportedTrain.Select(m => m.WorldID), () =>
         {
             foreach (var mob in ImportedTrain)

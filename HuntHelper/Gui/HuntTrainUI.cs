@@ -65,7 +65,7 @@ public partial class HuntTrainUI : IDisposable
     public HuntTrainMob? SelectedMacroMob => _selectedIndex >= 0 && _selectedIndex < _mobList.Count && VisibleIndices.Contains(_selectedIndex)
         ? _mobList[_selectedIndex] : null;
     private string VersionLabel => _versions.Groups(_mobList).FirstOrDefault(g => g.Version == _versions.Selected(_trainManager.SelectedWorldId, _mobList)).Label ?? "全部";
-    private readonly List<HuntTrainMob> _importedTrain;
+    private readonly IReadOnlyList<HuntTrainMob> _importedTrain;
 
     //import new is basically the same as import all but doesn't delete anything, think it's fine to leave as default
     private bool _importAll = false;
@@ -460,13 +460,17 @@ public partial class HuntTrainUI : IDisposable
 
             if (_trainManager.CanChooseImportWorld)
             {
-                _importWorldCatalog ??= MapHelpers.GetImportableWorlds(_trainManager.CurrentWorldId);
-                var destination = _importedTrain[0];
-                ImGui.TextUnformatted("导入服务器");
+                var destination = _trainManager.ImportWorldPreview!;
+                var untagged = _trainManager.HasUntaggedImportRows;
+                ImGui.TextUnformatted(untagged ? "未标注区服的点位" : "导入服务器");
                 ImGui.SetNextItemWidth(-1);
-                if (ImGui.BeginCombo("##ImportDestination", destination.WorldName, ImGuiComboFlags.HeightLarge))
+                var preview = _trainManager.NeedsImportWorld ? "请选择点位所属服务器" : destination.WorldName;
+                if (ImGui.BeginCombo("##ImportDestination", preview, ImGuiComboFlags.HeightLarge))
                 {
-                    var options = _trainManager.GetImportWorlds().Concat(_importWorldCatalog)
+                    if (_importWorldCatalog == null || ImGui.IsWindowAppearing())
+                        _importWorldCatalog = MapHelpers.GetImportableWorlds(_trainManager.CurrentWorldId);
+                    var options = _importWorldCatalog.Concat(_trainManager.GetImportWorlds())
+                        .Where(w => !untagged || w.WorldID != 0)
                         .DistinctBy(w => w.WorldID).OrderBy(w => w.WorldID == 0).ThenBy(w => w.WorldName);
                     foreach (var world in options)
                     {
@@ -477,7 +481,7 @@ public partial class HuntTrainUI : IDisposable
                     }
                     ImGui.EndCombo();
                 }
-                ImGui.TextWrapped("导入到所选服务器。确认导入前可更改目标，取消不会修改现有记录。");
+                ImGui.TextWrapped(untagged ? "所选服务器只用于未标注区服的记录。" : "可更改本次导入的目标服务器。");
             }
             else ImGui.TextWrapped("分享码包含多个服务器，将按各自区服导入。");
 
@@ -542,23 +546,25 @@ public partial class HuntTrainUI : IDisposable
             ImGui.Dummy(new Vector2(0, 12));
             ImGui.Dummy(new Vector2(6, 0));
             ImGui.SameLine();
+            ImGui.BeginDisabled(_trainManager.NeedsImportWorld);
             if (ImGui.Button(GuiResources.HuntTrainGuiText["ImportButton"], new Vector2(80, 0)))
             {
                 if (_importNew || _importUpdateTime || _importAll)
                 {
                     if (ImportTrainData())
                     {
-                        _importedTrain.Clear();
+                        _trainManager.ClearImportPreview();
                         ImGui.CloseCurrentPopup();
                     }
                 }
             }
+            ImGui.EndDisabled();
             ImGui.SameLine(); ImGui.Dummy(new Vector2(6, 0));
             ImGui.SameLine();
             if (_trainManager.ActionError != null) ImGui.TextWrapped(_trainManager.ActionError);
             if (ImGui.Button(GuiResources.HuntTrainGuiText["CancelButton"], new Vector2(80, 0)))
             {
-                _importedTrain.Clear();
+                _trainManager.ClearImportPreview();
                 ImGui.CloseCurrentPopup();
             }
 
