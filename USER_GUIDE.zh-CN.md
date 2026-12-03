@@ -1,6 +1,6 @@
 # 狩猎助手 Hunt Helper 国服版使用说明
 
-适用 **HuntHelperCN 1.0.0.41**，更新于 2026-12-03。
+适用 **HuntHelperCN 1.0.0.42**，更新于 2026-12-04。
 
 > 导入无服务器编号的原版分享码时，须先选择点位所属服务器。带区服的多服码按原服务器导入。
 
@@ -430,7 +430,7 @@ DR 巡查保留正常水晶传送，并沿用原模块水晶排除名单 `105、
 
 ### 10.1 导出
 
-在对应模块点击导出箭头，选择范围：
+在 `/hht` 或 `/hhs` 点击导出箭头，在弹窗中选择范围。如果找不到已打开的导出窗口，再点一次导出箭头即可让它回到游戏窗口中央，刚生成的分享码也会保留。
 
 | 范围 | 包含内容 |
 | --- | --- |
@@ -592,7 +592,11 @@ HHT/HHS **各自保留最近 10 份**手动操作前的怪物记录快照，跨�
 
 `HuntHelperCN.json` 保存显示、排序、占位、分线和其它配置。也可在 A/S 窗口分别导出全服怪物码，宏模板也保存在该配置文件中。以实际使用的 XIVLauncherCN 数据目录为准。
 
-### 14.3 回退到上一个版本 1.0.0.33
+### 14.3 回退到上一个版本 1.0.0.41
+
+另存最新配置和记录，停用原订阅，卸载时保留配置，再从旧版订阅安装。[v1.0.0.41 发布页](https://github.com/Laficia/HuntHelperCN/releases/tag/v1.0.0.41) · [1.0.0.41 固定回退订阅](https://raw.githubusercontent.com/Laficia/HuntHelperCN/main/rollback-1.0.0.41.json)
+
+#### 回退到 1.0.0.33
 
 另存最新配置和记录，停用原订阅，保留配置卸载后再从旧版订阅安装。[v1.0.0.33 安装包](https://github.com/Laficia/HuntHelperCN/releases/tag/v1.0.0.33) · [1.0.0.33 固定回退订阅](https://raw.githubusercontent.com/Laficia/HuntHelperCN/main/rollback-1.0.0.33.json)
 

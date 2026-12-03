@@ -112,5 +112,21 @@ internal static class CompactToolbarChecks
         Check(attempted.LastOrDefault() == TrainExportScope.AllServers && copied[^1] == "AllServers",
             "all-server export selected the wrong scope or did not copy");
         Console.WriteLine("PASS Compact Export opens a focused dialog, preserves scopes and retries the generated code after clipboard failure");
+
+        var exportsBeforeReopen = attempted.Count;
+        var copiesBeforeReopen = copied.Count;
+        Aim(NativeTrainAction.Export); Mouse(true); Mouse(false); Frame(); Frame();
+        Check(attempted.Count == exportsBeforeReopen && copied.Count == copiesBeforeReopen,
+            "bringing the dialog back unexpectedly exported again or overwrote the clipboard");
+        Click(new Vector2(window.Pos.X + style.WindowPadding.X + 20,
+            window.Pos.Y + window.Size.Y - style.WindowPadding.Y - buttonHeight / 2));
+        Check(attempted.Count == exportsBeforeReopen && copied.Count == copiesBeforeReopen + 1 && copied[^1] == "AllServers",
+            "bringing the dialog back lost the previous sharing code");
+        var heightWithCode = window.Size.Y;
+        Click(window.Pos + new Vector2(window.Size.X - buttonHeight / 2, buttonHeight / 2));
+        Check(!exportWindow.IsOpen, "the title bar close button did not close the dialog");
+        Aim(NativeTrainAction.Export); Mouse(true); Mouse(false); Frame(); Frame();
+        Check(exportWindow.IsOpen && window.Size.Y < heightWithCode, "a new export session kept the closed session's code");
+        Console.WriteLine("PASS A second Export click retains the generated code and leaves the clipboard untouched until Copy is clicked");
     }
 }
