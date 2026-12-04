@@ -97,5 +97,32 @@
     "DownloadLinkInstall": "https://github.com/Laficia/HuntHelperCN/releases/download/luckystarmogai-v0.0.0.13/latest.zip",
     "IsHide": false,
     "Changelog": "0.0.0.13：农怪中死亡时自动返回复活点，再传送回原农怪地图并继续。红玉海回图后保留本轮计数。回图前核对服务器及分线，恢复期间继续接受原会话的S怪停止信号。"
+  },
+  {
+    "Author": "PartyFinderScheduleCN",
+    "Name": "Party Finder",
+    "InternalName": "PartyFinderScheduleCN",
+    "AssemblyVersion": "0.0.1.0",
+    "Description": "招募助手。输入 /zm 打开排班面板。",
+    "ApplicableVersion": "any",
+    "Tags": [
+      "party finder",
+      "recruitment",
+      "schedule"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "招募助手 · /zm 打开排班面板",
+    "AcceptsFeedback": true,
+    "RepoUrl": "https://github.com/Laficia/HuntHelperCN",
+    "DownloadLinkInstall": "https://github.com/Laficia/HuntHelperCN/releases/download/partyfinder-v0.0.1/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/Laficia/HuntHelperCN/releases/download/partyfinder-v0.0.1/latest.zip",
+    "DownloadLinkTesting": "https://github.com/Laficia/HuntHelperCN/releases/download/partyfinder-v0.0.1/latest.zip",
+    "LastUpdate": 1796384174,
+    "IsHide": false,
+    "IsTestingExclusive": false
   }
 ]
