@@ -1,10 +1,10 @@
-# 狩猎助手 Hunt Helper 国服版使用说明
+# RankA helper 国服版使用说明
 
-适用 **HuntHelperCN 1.0.0.43**，更新于 2026-12-05。
+适用 **RankA helper 1.0.0.44**，更新于 2026-12-05。
 
 > 导入无服务器编号的原版分享码时，须先选择点位所属服务器。带区服的多服码按原服务器导入。
 
-本说明对应 [Laficia/HuntHelperCN](https://github.com/Laficia/HuntHelperCN) 的国服定制版，按当前源码和已发布功能编写。界面名称为「狩猎助手Hunt Helper」，内部名称为 `HuntHelperCN`。旧版本的按钮或显示方式可能不同。
+本说明对应 [Laficia/HuntHelperCN](https://github.com/Laficia/HuntHelperCN) 的国服定制版，按当前源码和已发布功能编写。卫月插件库中的名称为「RankA helper」（原名「狩猎助手Hunt Helper」），内部名称为 `HuntHelperCN`。旧版本的按钮或显示方式可能不同。
 
 ## 目录
 
@@ -36,11 +36,10 @@
 https://raw.githubusercontent.com/Laficia/HuntHelperCN/main/pluginmaster.json
 ```
 
-保存并刷新插件列表，搜索「**狩猎助手Hunt Helper**」，安装或更新到 **1.0.0.24**。
+保存并刷新插件列表，搜索 **RankA helper**，即可安装或更新。
 
 - 使用本定制版前停用原版 Hunt Helper，避免 `/hh`、`/hht` 等命令冲突。
-- 已安装 1.0.0.1～1.0.0.20 的用户，继续使用同一个订阅更新。
-- 曾安装 1.0.0.35～1.0.0.39 的用户：本分支曾按要求重置版本号，卫月不会把较大的旧版本自动降到 1.0.0.24。先[备份配置和记录](#backup)，再保留配置卸载、重新安装。
+- 已从本订阅安装 HHT 的用户可直接更新，继续使用已有的配置和狩猎记录。
 - [GitHub Release](https://github.com/Laficia/HuntHelperCN/releases/latest) 可查看最新安装包和更新内容。第三方库填写上面的 JSON 地址。
 
 ### 1.2 按需要安装的联动插件
@@ -592,7 +591,11 @@ HHT/HHS **各自保留最近 10 份**手动操作前的怪物记录快照，跨�
 
 `HuntHelperCN.json` 保存显示、排序、占位、分线和其它配置。也可在 A/S 窗口分别导出全服怪物码，宏模板也保存在该配置文件中。以实际使用的 XIVLauncherCN 数据目录为准。
 
-### 14.3 回退到上一个版本 1.0.0.42
+### 14.3 回退到上一个版本 1.0.0.43
+
+另存最新配置和记录，停用原订阅，卸载时保留配置，再从旧版订阅安装。[v1.0.0.43 发布页](https://github.com/Laficia/HuntHelperCN/releases/tag/v1.0.0.43) · [1.0.0.43 固定回退订阅](https://raw.githubusercontent.com/Laficia/HuntHelperCN/main/rollback-1.0.0.43.json)
+
+#### 回退到 1.0.0.42
 
 另存最新配置和记录，停用原订阅，卸载时保留配置，再从旧版订阅安装。[v1.0.0.42 发布页](https://github.com/Laficia/HuntHelperCN/releases/tag/v1.0.0.42) · [1.0.0.42 固定回退订阅](https://raw.githubusercontent.com/Laficia/HuntHelperCN/main/rollback-1.0.0.42.json)
 

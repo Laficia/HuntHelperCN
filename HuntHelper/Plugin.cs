@@ -25,7 +25,7 @@ namespace HuntHelper
 {
     public sealed class Plugin : IDalamudPlugin
     {
-        public string Name => "狩猎助手Hunt Helper";
+        public string Name => PluginInterface.Manifest.Name;
 
         private const string MapWindowCommand = "/hh";
         private const string MapWindowPresetOne = "/hh1";

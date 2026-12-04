@@ -40,4 +40,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$VERSION" "$RUNNER_TEMP/latest.zip" SHA256SUMS.txt --title "狩猎助手Hunt Helper $VERSION" --latest --notes-file release-notes.zh-CN.md --target "$(git rev-parse HEAD)"
+          plugin_name=$(jq -er '.[] | select(.InternalName == "HuntHelperCN") | .Name' pluginmaster.json)
+          gh release create "v$VERSION" "$RUNNER_TEMP/latest.zip" SHA256SUMS.txt --title "$plugin_name $VERSION" --latest --notes-file release-notes.zh-CN.md --target "$(git rev-parse HEAD)"

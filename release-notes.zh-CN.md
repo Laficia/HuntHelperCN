@@ -1,6 +1,9 @@
-## 狩猎助手 Hunt Helper 1.0.0.43
+## RankA helper 1.0.0.44
 
-- `/hht` 和 `/hhs` 将「查看当前服」按钮替换为「附近人数」。原版和原生窗口均按角色当前分线统计客户端已加载的其他玩家，每秒更新一次。
-- 切到别服车序标签，数字仍跟随角色所在地点。独处时显示 `0`，过图时显示 `—`。
+卫月插件库里的「狩猎助手Hunt Helper」现名 **RankA helper**。插件列表和安装详情均显示新增的简介。
 
-[原卫月订阅](https://raw.githubusercontent.com/Laficia/HuntHelperCN/main/pluginmaster.json) · [使用说明](https://github.com/Laficia/HuntHelperCN/blob/main/USER_GUIDE.zh-CN.md#train) · [1.0.0.42 固定回退订阅](https://raw.githubusercontent.com/Laficia/HuntHelperCN/main/rollback-1.0.0.42.json)
+> 魔改自HUNT HELPER 你开28服A车
+
+已安装 HHT 的用户可在原订阅直接更新。已有狩猎记录、宏和设置可继续使用。
+
+[原卫月订阅](https://raw.githubusercontent.com/Laficia/HuntHelperCN/main/pluginmaster.json) · [使用说明](https://github.com/Laficia/HuntHelperCN/blob/main/USER_GUIDE.zh-CN.md#install) · [1.0.0.43 固定回退订阅](https://raw.githubusercontent.com/Laficia/HuntHelperCN/main/rollback-1.0.0.43.json)

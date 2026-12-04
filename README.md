@@ -1,6 +1,6 @@
-# 狩猎助手Hunt Helper
+# RankA helper
 
-> **使用说明：** [中文完整使用手册（适用1.0.0.43）](USER_GUIDE.zh-CN.md) · [安装与更新](USER_GUIDE.zh-CN.md#install) · [A/S录制与Sonar](USER_GUIDE.zh-CN.md#sonar) · [自动巡点](USER_GUIDE.zh-CN.md#finder) · [常见问题](USER_GUIDE.zh-CN.md#faq)
+> **使用说明：** [中文完整使用手册（适用1.0.0.44）](USER_GUIDE.zh-CN.md) · [安装与更新](USER_GUIDE.zh-CN.md#install) · [A/S录制与Sonar](USER_GUIDE.zh-CN.md#sonar) · [自动巡点](USER_GUIDE.zh-CN.md#finder) · [常见问题](USER_GUIDE.zh-CN.md#faq)
 
 本地定制分支：`codex/custom-optimizations`。基于上游 `img02/HuntHelper` 的 `0c07d87`。
 
@@ -350,7 +350,7 @@ Debug、Release 编译通过；上游仍有可空性和未使用字段等编译�
 
 订阅地址：https://raw.githubusercontent.com/Laficia/HuntHelperCN/main/pluginmaster.json
 
-安装时搜索「狩猎助手Hunt Helper」。首次加载前请禁用原版。1.0.0.1 可直接更新；已安装 1.0.0.35～39 的用户需手动卸载后重新安装，并保留配置。
+在卫月插件列表搜索「RankA helper」。已安装 HHT 的用户可从原订阅直接更新。首次使用本定制版前，请停用上游 Hunt Helper，避免命令冲突。
 
 ## 回退
 
