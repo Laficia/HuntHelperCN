@@ -102,7 +102,7 @@
     "Author": "PartyFinderScheduleCN",
     "Name": "Party Finder",
     "InternalName": "PartyFinderScheduleCN",
-    "AssemblyVersion": "0.0.4.0",
+    "AssemblyVersion": "0.0.7.0",
     "Description": "招募助手。输入 /zm 打开排班面板。",
     "ApplicableVersion": "any",
     "Tags": [
@@ -118,12 +118,12 @@
     "Punchline": "招募助手 · /zm 打开排班面板",
     "AcceptsFeedback": true,
     "RepoUrl": "https://github.com/Laficia/HuntHelperCN",
-    "DownloadLinkInstall": "https://github.com/Laficia/HuntHelperCN/releases/download/partyfinder-v0.0.4/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/Laficia/HuntHelperCN/releases/download/partyfinder-v0.0.4/latest.zip",
-    "DownloadLinkTesting": "https://github.com/Laficia/HuntHelperCN/releases/download/partyfinder-v0.0.4/latest.zip",
-    "LastUpdate": 1796385558,
+    "DownloadLinkInstall": "https://github.com/Laficia/HuntHelperCN/releases/download/partyfinder-v0.0.7/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/Laficia/HuntHelperCN/releases/download/partyfinder-v0.0.7/latest.zip",
+    "DownloadLinkTesting": "https://github.com/Laficia/HuntHelperCN/releases/download/partyfinder-v0.0.7/latest.zip",
+    "LastUpdate": 1796416984,
     "IsHide": false,
     "IsTestingExclusive": false,
-    "Changelog": "增加「中断招募」和「恢复招募」。手动中断只影响当前时段，后续排程照常执行。支持招募留言中的国服游戏图标，并改善预填的等待提示。"
+    "Changelog": "新增招募装等和预设招募，可保存并直接发布常用文案。招募留言标红游戏检测到的屏蔽词，并显示处理后的发送内容。新增剩余 5 分钟自动续期当前招募，启动招募时核对已有招募与班次。时间接受单数字小时与全角冒号。窗口保持左右两栏，保存、预填和删除按钮移到编辑区顶部。"
   }
 ]
