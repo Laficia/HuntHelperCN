@@ -111,6 +111,7 @@ internal sealed class FakePlayerState : IPlayerState
 internal sealed class FakeObjects : IObjectTable
 {
     public PlayerObject? LocalPlayer { get; set; } = new() { Position = new(1, 2, 3) };
+    public IEnumerable<Dalamud.Game.ClientState.Objects.Types.IBattleChara> PlayerObjects { get; set; } = [];
 }
 
 internal sealed class FakeData : IDataManager

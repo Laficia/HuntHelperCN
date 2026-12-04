@@ -39,6 +39,7 @@ public partial class HuntTrainUI : IDisposable
     private readonly HuntRowDragGesture<HuntTrainMob> _rowDrag = new();
 
     private bool _huntTrainWindowVisible = false;
+    internal string NearbyPlayersText { private get; set; } = NearbyPlayerCounter.Unavailable;
 
     private readonly TrainExportWindow _exportWindow;
     private string _trainActionMessage = string.Empty;
@@ -159,11 +160,8 @@ public partial class HuntTrainUI : IDisposable
 
     private void DrawWorldTabs()
     {
+        ImGui.TextUnformatted(NearbyPlayersText);
         var current = _trainManager.GetCurrentWorld();
-        if (_trainManager.SelectedWorldId != current.WorldID && current.WorldID != 0)
-        {
-            if (ImGui.SmallButton("查看当前服")) SelectDisplayedWorld(current.WorldID);
-        }
         var worlds = _trainManager.GetWorlds();
         EnsureVisibleWorld(worlds, current.WorldID);
         _settings.HuntTrainWorldTabOrder ??= new();

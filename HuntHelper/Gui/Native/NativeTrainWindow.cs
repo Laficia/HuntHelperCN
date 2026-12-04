@@ -35,8 +35,8 @@ internal sealed class NativeTrainWindow : NativePersistentAddon
     private NativeTrainSnapshot? snapshot;
     private ResNode? body;
     private ScrollingNode<ResNode>? scroll;
-    private TextNode? worldLabel, footer, emptyTitle, emptyHint;
-    private TextButtonNode? finder, recording, macros, more, current, legacy;
+    private TextNode? worldLabel, nearbyPlayers, footer, emptyTitle, emptyHint;
+    private TextButtonNode? finder, recording, macros, more, legacy;
     private TextureButtonNode? resize;
     private bool showTools, setup, dragDone;
     private readonly NativePressGesture press = new();
@@ -62,7 +62,12 @@ internal sealed class NativeTrainWindow : NativePersistentAddon
     { this.dispatch = dispatch; this.saveSize = saveSize; }
 
     internal void Apply(NativeTrainSnapshot value)
-    { snapshot = value; if (setup && pointer == null) Layout(); }
+    {
+        if (setup && nearbyPlayers != null && snapshot?.NearbyPlayersText != value.NearbyPlayersText)
+            nearbyPlayers.String = value.NearbyPlayersText;
+        snapshot = value;
+        if (setup && pointer == null) Layout();
+    }
 
     private void Send(NativeTrainAction action, string key = "", bool value = false)
     {
@@ -82,7 +87,8 @@ internal sealed class NativeTrainWindow : NativePersistentAddon
         more = Button(body, "更多", () => { showTools = !showTools; Layout(); });
         legacy = Button(body, "原版窗口", () => Send(NativeTrainAction.Legacy));
         worldLabel = Label(body, "");
-        current = Button(body, "当前服", () => Send(NativeTrainAction.CurrentWorld));
+        nearbyPlayers = Label(body, snapshot?.NearbyPlayersText ?? "");
+        nearbyPlayers.AlignmentType = AlignmentType.Right;
         foreach (var (label, action) in new[] {
             ("导入", NativeTrainAction.Import), ("导出", NativeTrainAction.Export),
             ("备份撤销", NativeTrainAction.Backups), ("设置", NativeTrainAction.Settings),
@@ -237,8 +243,9 @@ internal sealed class NativeTrainWindow : NativePersistentAddon
             }
             y += 34;
         }
-        Place(worldLabel!, 2, y, width - 80, 24); worldLabel!.String = $"当前区服：{snapshot.CurrentWorld}";
-        Place(current!, width - 74, y, 74);
+        const float countWidth = 112;
+        Place(worldLabel!, 2, y, width - countWidth - 8, 24); worldLabel!.String = $"当前区服：{snapshot.CurrentWorld}";
+        Place(nearbyPlayers!, width - countWidth, y, countWidth, 24);
         y = Tabs(worldButtons, snapshot.Worlds, y + 32, width, true);
         y = Tabs(versionButtons, snapshot.Versions, y + 2, width, false) + 4;
         var height = MathF.Max(60, Size.Y - ContentStartPosition.Y - y - 52);

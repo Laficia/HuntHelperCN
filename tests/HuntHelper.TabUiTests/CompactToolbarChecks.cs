@@ -60,6 +60,7 @@ internal static class CompactToolbarChecks
         }
 
         Frame(); Frame();
+        Check(order.SequenceEqual(new uint[] { 19, 20, 17, 2, 21, 16, 15 }), "stored toolbar action IDs changed");
         var record = bounds[NativeTrainAction.Recording];
         var import = bounds[NativeTrainAction.Import];
         Check(order.Count == 7 && record.Min.Y == bounds[NativeTrainAction.ClearDead].Min.Y &&

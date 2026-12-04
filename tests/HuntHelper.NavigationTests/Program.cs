@@ -6,6 +6,7 @@ internal static class Program
     private static int passed, failed;
     private static int Main()
     {
+        Run("Nearby player counts follow the character across areas, share a sample, and pause when hidden", NearbyPlayerChecks.Run);
         LifestreamChecks.Run(Run);
         DRWorldTravelChecks.Run(Run);
         DRPathChecks.Run(Run);

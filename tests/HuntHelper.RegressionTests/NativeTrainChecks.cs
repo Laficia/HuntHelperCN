@@ -22,7 +22,7 @@ internal static class NativeTrainChecks
     private static NativeTrainRow Row(string key, uint map, uint instance = 0, bool missing = false, bool dead = false) =>
         new(key, map, instance, $"地图{map}", key, missing, dead, false, !missing, !missing, "", "");
     private static NativeTrainSnapshot Snapshot(params NativeTrainRow[] rows) =>
-        new(true, "A", 101, "测试服", false, false, false, false, "", [], [], rows);
+        new(true, "A", 101, "测试服", "附近人数：0", false, false, false, false, "", [], [], rows);
     private static void Require(bool condition) { if (!condition) throw new Exception("Native train presentation contract failed"); }
     private static void ToolbarSwitch()
     {

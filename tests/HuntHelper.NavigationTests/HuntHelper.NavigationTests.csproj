@@ -13,6 +13,7 @@
     <Compile Include="../../HuntHelper/Managers/Automation/HuntCrystalTravel.cs" Link="Production/HuntCrystalTravel.cs" />
     <Compile Include="../../HuntHelper/Managers/Hunts/Models/HuntTrainWorld.cs" Link="Production/HuntTrainWorld.cs" />
     <Compile Include="../../HuntHelper/Managers/NavigationManager.cs" Link="Production/NavigationManager.cs" />
+    <Compile Include="../../HuntHelper/Managers/NearbyPlayerCounter.cs" Link="Production/NearbyPlayerCounter.cs" />
     <Compile Include="../../HuntHelper/Utilities/NavigationRules.cs" Link="Production/NavigationRules.cs" />
   </ItemGroup>
 </Project>

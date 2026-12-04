@@ -74,7 +74,7 @@ public partial class HuntTrainUI
         }
         var status = new[] { _relayStatus?.Invoke(), _macros?.Status, _navigation.LastMessage, _automation.CrystalTravelStatus, _trainActionMessage, _trainManager.ActionError }
             .LastOrDefault(message => !string.IsNullOrWhiteSpace(message)) ?? "";
-        return new(nativeVisible, _rankLabel, world, current.WorldName, _trainManager.RecordTrain,
+        return new(nativeVisible, _rankLabel, world, current.WorldName, NearbyPlayersText, _trainManager.RecordTrain,
             _patrolActive(), _navigation.OwnsMovement, _settings.NativeTrainGroupByMap, status,
             worldOrder.Select(id => worlds.First(w => w.WorldID == id)).Select(w => new NativeTrainTab(w.WorldID, $"{w.WorldName} ({w.Count})", w.WorldID == world)).ToArray(),
             versionOrder.Select(id => groups.First(g => VersionKey(g.Version) == id)).Select(g => new NativeTrainTab(VersionKey(g.Version), g.DisplayLabel, g.Version == version)).ToArray(), rows,
@@ -97,7 +97,6 @@ public partial class HuntTrainUI
             if (request.Action == NativeTrainAction.ConfirmClear) ConfirmNativeClear(); else CancelNativeClear();
             return;
         }
-        if (request.Action == NativeTrainAction.CurrentWorld) { SelectDisplayedWorld(_trainManager.CurrentWorldId); return; }
         if (request.Action == NativeTrainAction.World) { SelectDisplayedWorld(request.World); return; }
         // Discard stale row actions if the player changes tabs before a native click is processed.
         if (request.World != _trainManager.SelectedWorldId) return;

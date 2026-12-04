@@ -10,7 +10,7 @@ internal sealed record NativeTrainTab(uint Id, string Text, bool Selected);
 internal sealed record NativeTrainRow(string Key, uint Territory, uint Instance, string Map, string Name,
     bool Missing, bool Dead, bool Selected, bool CanTeleport, bool CanMove, string MoveReason, string Tooltip, string TeleportTooltip = "");
 internal sealed record NativeTrainGroup(uint Territory, uint Instance, string Title, IReadOnlyList<NativeTrainRow> Rows);
-internal sealed record NativeTrainSnapshot(bool Visible, string Rank, uint World, string CurrentWorld,
+internal sealed record NativeTrainSnapshot(bool Visible, string Rank, uint World, string CurrentWorld, string NearbyPlayersText,
     bool Recording, bool Patrol, bool Moving, bool GroupByMap, string Status,
     IReadOnlyList<NativeTrainTab> Worlds, IReadOnlyList<NativeTrainTab> Versions, IReadOnlyList<NativeTrainRow> Rows,
     NativeClearSnapshot? Clear = null)
@@ -22,7 +22,9 @@ internal sealed record NativeTrainSnapshot(bool Visible, string Rank, uint World
 
 internal enum NativeTrainAction
 {
-    Close, Finder, Recording, Macros, OtherRank, World, CurrentWorld, Version, Legacy,
+    Close, Finder, Recording, Macros, OtherRank, World,
+    // 6 was the current-world shortcut. The compact toolbar stores these IDs in player settings.
+    Version = 7, Legacy,
     Select, Map, Teleport, Move, Coordinates, Dead, Import, Export, Backups, Settings,
     ClearDead, Revive, Clear, ReorderRow, ReorderWorld, ReorderVersion,
     SelectOnly, RowUp, RowDown, RemoveRow, ShiftWorld, DeleteWorld, ShiftVersion, ClearVersion,

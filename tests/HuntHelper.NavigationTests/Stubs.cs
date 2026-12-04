@@ -53,8 +53,25 @@ namespace Dalamud.Plugin
     }
 }
 
+namespace Dalamud.Game.ClientState.Conditions
+{
+    public enum ConditionFlag { BetweenAreas, BetweenAreas51 }
+}
+
+namespace Dalamud.Game.ClientState.Objects.Types
+{
+    public interface IBattleChara { ulong GameObjectId { get; } }
+}
+
+namespace Dalamud.Game.ClientState.Objects.SubKinds
+{
+    public interface IPlayerCharacter : Types.IBattleChara { }
+}
+
 namespace Dalamud.Plugin.Services
 {
+    public interface ICondition { bool this[Game.ClientState.Conditions.ConditionFlag flag] { get; } }
+
     public interface IClientState
     {
         bool IsLoggedIn { get; }
@@ -73,10 +90,12 @@ namespace Dalamud.Plugin.Services
     public interface IObjectTable
     {
         PlayerObject? LocalPlayer { get; }
+        IEnumerable<Game.ClientState.Objects.Types.IBattleChara> PlayerObjects { get; }
     }
 
-    public sealed class PlayerObject
+    public sealed class PlayerObject : Game.ClientState.Objects.SubKinds.IPlayerCharacter
     {
+        public ulong GameObjectId { get; init; }
         public Vector3 Position { get; set; }
     }
 

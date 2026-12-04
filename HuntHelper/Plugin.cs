@@ -44,6 +44,7 @@ namespace HuntHelper
         private IDalamudPluginInterface PluginInterface { get; init; }
         private IClientState ClientState { get; init; }
         private IObjectTable ObjectTable { get; init; }
+        private readonly NearbyPlayerCounter _nearbyPlayers;
         private long _nextTrainScan;
         private long _nextNativeSnapshot;
         private string? _lastTrainScanError;
@@ -99,6 +100,7 @@ namespace HuntHelper
             PluginInterface = pluginInterface;
             ClientState = clientState;
             ObjectTable = objectTable;
+            _nearbyPlayers = new(clientState, playerState, condition, objectTable);
 
             PluginLog.Logger = pluginLog;
 
@@ -372,6 +374,8 @@ namespace HuntHelper
             Automation.Tick();
             try
             {
+                HuntTrainUI.NearbyPlayersText = SRankUI.NearbyPlayersText = _nearbyPlayers.Read(
+                    HuntTrainUI.HuntTrainWindowVisible || SRankUI.HuntTrainWindowVisible, Environment.TickCount64);
                 MapUi.Draw();
                 HuntTrainUI.Draw();
                 SRankUI.Draw();
