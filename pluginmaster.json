@@ -102,7 +102,7 @@
     "Author": "PartyFinderScheduleCN",
     "Name": "Party Finder",
     "InternalName": "PartyFinderScheduleCN",
-    "AssemblyVersion": "0.0.10.0",
+    "AssemblyVersion": "0.0.16.0",
     "Description": "招募助手。输入 /zm 打开排班面板。",
     "ApplicableVersion": "any",
     "Tags": [
@@ -118,12 +118,12 @@
     "Punchline": "招募助手 · /zm 打开排班面板",
     "AcceptsFeedback": true,
     "RepoUrl": "https://github.com/Laficia/HuntHelperCN",
-    "DownloadLinkInstall": "https://github.com/Laficia/HuntHelperCN/releases/download/partyfinder-v0.0.10/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/Laficia/HuntHelperCN/releases/download/partyfinder-v0.0.10/latest.zip",
-    "DownloadLinkTesting": "https://github.com/Laficia/HuntHelperCN/releases/download/partyfinder-v0.0.10/latest.zip",
-    "LastUpdate": 1796420081,
+    "DownloadLinkInstall": "https://github.com/Laficia/HuntHelperCN/releases/download/partyfinder-v0.0.16/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/Laficia/HuntHelperCN/releases/download/partyfinder-v0.0.16/latest.zip",
+    "DownloadLinkTesting": "https://github.com/Laficia/HuntHelperCN/releases/download/partyfinder-v0.0.16/latest.zip",
+    "LastUpdate": 1796471168,
     "IsHide": false,
     "IsTestingExclusive": false,
-    "Changelog": "预设招募新增范围、平均品级与锁位驯兽师设置。招募班次可单独勾选锁位驯兽师。新增防锁位，可在发布或续期时放开其他已启用空位的职业限制，保留驯兽师专位。改善专位已有队员时的续期处理。"
+    "Changelog": "原生编辑窗新增「保存到预设」和「一键锁驯兽师」。预设仅保存留言及游戏图标、分类、招募范围、最低平均品级和驯兽师锁位，可在 /zm 的「预设招募」载入。修复游戏其他招募条件阻止保存的问题。"
   }
 ]
