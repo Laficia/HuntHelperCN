@@ -1,6 +1,8 @@
 # RankA helper
 
-> **使用说明：** [中文完整使用手册（适用1.0.0.44）](USER_GUIDE.zh-CN.md) · [安装与更新](USER_GUIDE.zh-CN.md#install) · [A/S录制与Sonar](USER_GUIDE.zh-CN.md#sonar) · [自动巡点](USER_GUIDE.zh-CN.md#finder) · [常见问题](USER_GUIDE.zh-CN.md#faq)
+> **使用说明：** [中文完整使用手册（适用1.0.0.45）](USER_GUIDE.zh-CN.md) · [安装与更新](USER_GUIDE.zh-CN.md#install) · [A/S录制与Sonar](USER_GUIDE.zh-CN.md#sonar) · [自动巡点](USER_GUIDE.zh-CN.md#finder) · [常见问题](USER_GUIDE.zh-CN.md#faq)
+
+从 1.0.0.44 及更早版本升级时，先在卫月停用旧条目（内部名 `HuntHelperCN`），保留配置，再从原订阅安装 **RankA helper 1.0.0.45**。新版的 DLL、安装清单和配置目录都使用 `RankA helper`，中间有一个空格。首次启用会复制 A/S 车记录、宏、设置、备份和地图缓存。
 
 本地定制分支：`codex/custom-optimizations`。基于上游 `img02/HuntHelper` 的 `0c07d87`。
 
@@ -350,7 +352,7 @@ Debug、Release 编译通过；上游仍有可空性和未使用字段等编译�
 
 订阅地址：https://raw.githubusercontent.com/Laficia/HuntHelperCN/main/pluginmaster.json
 
-在卫月插件列表搜索「RankA helper」。已安装 HHT 的用户可从原订阅直接更新。首次使用本定制版前，请停用上游 Hunt Helper，避免命令冲突。
+在卫月插件列表搜索「RankA helper」。旧版用户按本文开头的步骤迁移一次，此后可从原订阅直接更新。首次使用本定制版前，请停用上游 Hunt Helper，避免命令冲突。
 
 ## 回退
 

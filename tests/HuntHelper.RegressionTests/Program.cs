@@ -20,6 +20,7 @@ internal static class Program
     {
         (string Name, Func<Task> Run)[] tests =
         [
+            .. PluginIdentityChecks.Tests.Select(t => (t.Name, Sync(t.Run))),
             .. NativeTrainChecks.Tests.Select(t => (t.Name, Sync(t.Run))),
             .. NativeWindowChecks.Tests.Select(t => (t.Name, Sync(t.Run))),
             .. DRRulesChecks.Tests.Select(t => (t.Name, Sync(t.Run))),

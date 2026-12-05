@@ -28,7 +28,7 @@ if ($projectAssemblyNames.Count -eq 1) {
 if ([string]::IsNullOrWhiteSpace($InternalName)) {
     $InternalName = $projectAssemblyName
 }
-if ($InternalName -cnotmatch '^[A-Za-z][A-Za-z0-9_.-]*$' -or $InternalName -cne $projectAssemblyName) {
+if ($InternalName -cnotmatch '^[A-Za-z][A-Za-z0-9_.-]*(?: [A-Za-z0-9_.-]+)*$' -or $InternalName -cne $projectAssemblyName) {
     throw 'InternalName must be a safe assembly name matching the project AssemblyName.'
 }
 if ([string]::IsNullOrWhiteSpace($PackageDirectory)) {
@@ -155,7 +155,9 @@ $utf8NoBom = [Text.UTF8Encoding]::new($false)
 $indexPath = Join-Path $repositoryRoot 'pluginmaster.json'
 $otherPlugins = @()
 if (Test-Path -LiteralPath $indexPath) {
-    $otherPlugins = @(([IO.File]::ReadAllText($indexPath) | ConvertFrom-Json) | Where-Object { $_.InternalName -ne $InternalName })
+    $replacedNames = @($InternalName)
+    if ($InternalName -ceq 'RankA helper') { $replacedNames += 'HuntHelperCN' }
+    $otherPlugins = @(([IO.File]::ReadAllText($indexPath) | ConvertFrom-Json) | Where-Object { $_.InternalName -notin $replacedNames })
 }
 $indexJson = (ConvertTo-Json -InputObject @(@($releaseManifest) + $otherPlugins) -Depth 30) + "`n"
 $stagedArchivePath = Join-Path $stagingDirectory 'latest.zip'
@@ -185,7 +187,7 @@ $($manifest.Name) $version
 $subscriptionUrl
 
 该版本 InternalName 为 $InternalName，界面名称为 $($manifest.Name)。请停用不再使用的旧版，避免重复显示狩猎窗口。
-重新安装前备份 pluginConfigs/HuntHelperCN.json 和 pluginConfigs/HuntHelperCN/ 目录（HuntTrain.json、SRankTrain.json、ScanRoutes.json）。安装包不包含玩家记录，更新时请保留原有记录。
+重新安装前备份 pluginConfigs/$InternalName.json 和 pluginConfigs/$InternalName/ 目录（HuntTrain.json、SRankTrain.json、ScanRoutes.json）。安装包不包含玩家记录，更新时请保留原有记录。
 国服 vnavmesh：https://github.com/AtmoOmen/ffxiv_navmesh-cn 。未安装或网格未就绪时「移动」不可用。名单「移动」需要飞行时，请先正常骑乘并起飞；找怪窗口另有自动上坐骑/可飞行时自动起飞选项。
 
 验证范围请参见仓库 README-CN.md；尚未进行游戏内实测。

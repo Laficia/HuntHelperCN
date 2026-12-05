@@ -1,10 +1,10 @@
 # RankA helper 国服版使用说明
 
-适用 **RankA helper 1.0.0.44**，更新于 2026-12-05。
+适用 **RankA helper 1.0.0.45**，更新于 2026-12-05。
 
 > 导入无服务器编号的原版分享码时，须先选择点位所属服务器。带区服的多服码按原服务器导入。
 
-本说明对应 [Laficia/HuntHelperCN](https://github.com/Laficia/HuntHelperCN) 的国服定制版，按当前源码和已发布功能编写。卫月插件库中的名称为「RankA helper」（原名「狩猎助手Hunt Helper」），内部名称为 `HuntHelperCN`。旧版本的按钮或显示方式可能不同。
+本说明对应 [Laficia/HuntHelperCN](https://github.com/Laficia/HuntHelperCN) 的国服定制版，按当前源码和已发布功能编写。卫月插件库中的名称为「RankA helper」（原名「狩猎助手Hunt Helper」），内部名称自 1.0.0.45 起也为 `RankA helper`。旧版本的按钮或显示方式可能不同。
 
 ## 目录
 
@@ -39,7 +39,7 @@ https://raw.githubusercontent.com/Laficia/HuntHelperCN/main/pluginmaster.json
 保存并刷新插件列表，搜索 **RankA helper**，即可安装或更新。
 
 - 使用本定制版前停用原版 Hunt Helper，避免 `/hh`、`/hht` 等命令冲突。
-- 已从本订阅安装 HHT 的用户可直接更新，继续使用已有的配置和狩猎记录。
+- **从 1.0.0.44 或更早版本迁移**：先停用内部名为 `HuntHelperCN` 的旧插件并保留配置，再从原订阅安装并启用内部名为 `RankA helper` 的新版。两者可能显示相同的名称，可用版本号和内部名区分。首次启用会将旧设置、宏、A/S 车记录、操作备份和地图缓存复制到新目录，已有的新文件优先。
 - [GitHub Release](https://github.com/Laficia/HuntHelperCN/releases/latest) 可查看最新安装包和更新内容。第三方库填写上面的 JSON 地址。
 
 ### 1.2 按需要安装的联动插件
@@ -565,8 +565,8 @@ HHT/HHS **各自保留最近 10 份**手动操作前的怪物记录快照，跨�
 快照包含怪物记录及怪物车序，**不包含巡点路线、窗口设置、服务器/版本标签顺序**。A/S 文件夹分别为：
 
 ```text
-%APPDATA%\XIVLauncherCN\pluginConfigs\HuntHelperCN\Backups\HuntTrain\
-%APPDATA%\XIVLauncherCN\pluginConfigs\HuntHelperCN\Backups\SRankTrain\
+%APPDATA%\XIVLauncherCN\pluginConfigs\RankA helper\Backups\HuntTrain\
+%APPDATA%\XIVLauncherCN\pluginConfigs\RankA helper\Backups\SRankTrain\
 ```
 
 备份写入失败时，相关手动操作不执行并显示原因；主记录保存失败会回滚本次内存修改。损坏备份不会覆盖现有记录，主记录文件损坏时先保护原文件并排查再操作。快照保存在本机，不发布到 GitHub。需要保留更早历史时，自行复制整个目录；自动快照不替代长期备份。
@@ -576,8 +576,8 @@ HHT/HHS **各自保留最近 10 份**手动操作前的怪物记录快照，跨�
 退出或停用插件后，保存以下文件/目录的副本。默认国服路径为：
 
 ```text
-%APPDATA%\XIVLauncherCN\pluginConfigs\HuntHelperCN.json
-%APPDATA%\XIVLauncherCN\pluginConfigs\HuntHelperCN\
+%APPDATA%\XIVLauncherCN\pluginConfigs\RankA helper.json
+%APPDATA%\XIVLauncherCN\pluginConfigs\RankA helper\
 ```
 
 目录内的重要文件：
@@ -589,9 +589,15 @@ HHT/HHS **各自保留最近 10 份**手动操作前的怪物记录快照，跨�
 | ScanRoutes.json | 旧版自定义路线；新版不读取或写入，保留供回退 |
 | `Backups/` | A/S 各自的自动恢复快照 |
 
-`HuntHelperCN.json` 保存显示、排序、占位、分线和其它配置。也可在 A/S 窗口分别导出全服怪物码，宏模板也保存在该配置文件中。以实际使用的 XIVLauncherCN 数据目录为准。
+旧文件 `pluginConfigs/HuntHelperCN.json` 及旧目录 `pluginConfigs/HuntHelperCN/` 会保留，方便回退。
 
-### 14.3 回退到上一个版本 1.0.0.43
+`RankA helper.json` 保存显示、排序、占位、分线和其它配置。也可在 A/S 窗口分别导出全服怪物码，宏模板也保存在该配置文件中。以实际使用的 XIVLauncherCN 数据目录为准。
+
+### 14.3 回退到上一个版本 1.0.0.44
+
+先备份新版的设置和记录，再停用新版，启用旧标识 `HuntHelperCN` 的 1.0.0.44。旧版会读取迁移前保留的配置和记录。若要带回新版新增的 A/S 车记录，可先在对应窗口导出分享码，再到旧版导入。[v1.0.0.44 发布页](https://github.com/Laficia/HuntHelperCN/releases/tag/v1.0.0.44) · [1.0.0.44 固定回退订阅](https://raw.githubusercontent.com/Laficia/HuntHelperCN/main/rollback-1.0.0.44.json)
+
+#### 回退到 1.0.0.43
 
 另存最新配置和记录，停用原订阅，卸载时保留配置，再从旧版订阅安装。[v1.0.0.43 发布页](https://github.com/Laficia/HuntHelperCN/releases/tag/v1.0.0.43) · [1.0.0.43 固定回退订阅](https://raw.githubusercontent.com/Laficia/HuntHelperCN/main/rollback-1.0.0.43.json)
 
@@ -644,7 +650,7 @@ HHT/HHS **各自保留最近 10 份**手动操作前的怪物记录快照，跨�
 
 ### 游戏内版本仍落后于最新发布，怎么办？
 
-先确认启用的是本仓库的原订阅，检查是否有其它提供 `HuntHelperCN` 的订阅，再在插件安装器重新检查更新。GitHub 原始订阅有缓存，刚发布后可能短暂返回旧版本。若仍不更新，可重新打开插件安装器或重启客户端后再检查；同时查看安装器报错。卸载前先备份配置和记录。
+先确认启用的是本仓库的原订阅，检查是否有其它提供 `RankA helper` 的订阅，再在插件安装器重新检查更新。GitHub 原始订阅有缓存，刚发布后可能短暂返回旧版本。若仍不更新，可重新打开插件安装器或重启客户端后再检查；同时查看安装器报错。卸载前先备份配置和记录。
 
 ### 开了窗口，为什么没录到怪？
 

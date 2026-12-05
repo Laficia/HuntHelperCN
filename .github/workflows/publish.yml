@@ -14,7 +14,8 @@ jobs:
           cp latest.zip "$RUNNER_TEMP/latest.zip"
           python3 - <<'PY'
           import json, os, pathlib, re, zipfile
-          version = json.loads(pathlib.Path('pluginmaster.json').read_text(encoding='utf-8'))[0]['AssemblyVersion']
+          plugins = json.loads(pathlib.Path('pluginmaster.json').read_text(encoding='utf-8'))
+          version = next(plugin['AssemblyVersion'] for plugin in plugins if plugin['InternalName'] == 'RankA helper')
           if not re.fullmatch(r'\d+\.\d+\.\d+\.\d+', version):
               raise RuntimeError('Invalid release version')
           with open(os.environ['GITHUB_ENV'], 'a') as env:
@@ -34,11 +35,11 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git rm source.zip latest.zip
           git add -A
-          git commit -m "Publish HuntHelperCN $VERSION source and index"
+          git commit -m "Publish RankA helper $VERSION source and index"
           git push origin HEAD:main
       - name: Publish release assets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          plugin_name=$(jq -er '.[] | select(.InternalName == "HuntHelperCN") | .Name' pluginmaster.json)
+          plugin_name=$(jq -er '.[] | select(.InternalName == "RankA helper") | .Name' pluginmaster.json)
           gh release create "v$VERSION" "$RUNNER_TEMP/latest.zip" SHA256SUMS.txt --title "$plugin_name $VERSION" --latest --notes-file release-notes.zh-CN.md --target "$(git rev-parse HEAD)"

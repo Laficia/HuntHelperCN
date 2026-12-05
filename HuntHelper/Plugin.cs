@@ -104,6 +104,9 @@ namespace HuntHelper
 
             PluginLog.Logger = pluginLog;
 
+            if (pluginInterface.InstalledPlugins.Any(plugin => plugin.InternalName == "HuntHelperCN" && plugin.IsLoaded))
+                throw new InvalidOperationException("请先在卫月停用旧版 HuntHelperCN，再启用 RankA helper。");
+
             PluginDir = pluginInterface.AssemblyLocation.Directory?.FullName!;
 
             if (!GuiResources.LoadGuiText(clientState.ClientLanguage))
@@ -115,6 +118,7 @@ namespace HuntHelper
 
             Constants.SetCounterLanguage(clientState.ClientLanguage);
 
+            PluginIdentityMigration.CopyIfNeeded(pluginInterface.ConfigFile, pluginInterface.ConfigDirectory);
             Configuration = pluginInterface.GetPluginConfig() as Configuration ?? LegacyDataMigration.TryLoadConfiguration(pluginInterface) ?? new Configuration();
             Configuration.Initialize(pluginInterface);
             if (Configuration.RepairLegacyMapImageVisibility()) Configuration.Save();
