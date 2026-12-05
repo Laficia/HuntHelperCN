@@ -309,7 +309,7 @@ DR巡航按官方固定提交29225845核对寻点、水晶筛选、路径截断�
 新扫描记录优先使用原始三维位置。旧分享码只有二维坐标时用 vnavmesh 地面查询，多层地图建议重新扫描以获得准确高度。
 
 旧本地记录保留在「未标注区服」标签。导入缺少区服编号的原版分享码时，须在预览中选择点位所属服务器。带区服的单服码默认保留来源服并可改选，多服码保留各自区服。
-定制版使用独立标识 HuntHelperCN，记录保存到卫月 pluginConfigs/HuntHelperCN/HuntTrain.json。首次加载会复制可找到的原版记录并保留原件；请先禁用原版 Hunt Helper，避免 /hh、/hht 命令冲突。
+A 车记录保存在卫月的 `pluginConfigs/RankA helper/HuntTrain.json`，S 车记录保存在同目录的 `SRankTrain.json`。首次启用会从旧标识 `HuntHelperCN` 复制已有记录，原件保留。
 
 vnavmesh 为可选依赖；未安装、未启用或导航网格未就绪时，「移动」置灰并显示原因。仅编译和独立逻辑验证无法替代游戏内实测。
 
@@ -329,9 +329,9 @@ dotnet run --project tests/HuntHelper.SharingTests/ShareCompatibility.csproj -c 
 仓库的 `Directory.Build.props` 在 SDK 解析引用路径前，将 Windows 下的 `DALAMUD_HOME` 设置为 `%APPDATA%\XIVLauncherCN\addon\Hooks\dev`。
 因此普通编译命令直接引用国服目录；若需明确指定其他安装位置，使用命令行参数 `-p:DALAMUD_HOME=对应路径`。
 
-本次发布使用 `-p:OutputPath=bin/x64/Release1016/` 的独立输出目录。
-Release 插件 DLL：`HuntHelper\bin\x64\Release1016\HuntHelperCN.dll`。
-完整压缩包：`HuntHelper\bin\x64\Release1016\HuntHelperCN\latest.zip`，包含数据、语言资源及 MIT 许可。
+本次发布使用 `-p:OutputPath=../obj/package/` 编译插件项目。
+Release 插件 DLL 位于 `obj/package/RankA helper.dll`。
+完整安装包位于 `obj/package/RankA helper/latest.zip`，包含数据、语言资源及 MIT 许可。
 
 ## 当前验证范围
 
